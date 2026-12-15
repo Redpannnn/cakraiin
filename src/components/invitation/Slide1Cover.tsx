@@ -77,12 +77,12 @@ export default function Slide1Cover() {
         fetchPriority="high"
       />
 
-      {/* Content */}
+      {/* Content — naikkan pb-24 (misal pb-28 / pb-32) untuk menggeser nama tamu & tombol ke atas */}
       <motion.div
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-10"
+        className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-24"
       >
         {/* Nama tamu saja */}
         <motion.p
@@ -92,14 +92,14 @@ export default function Slide1Cover() {
           {guestName}
         </motion.p>
 
-        {/* Button */}
+        {/* Button — ganti kode hex warna tombol sesuai kebutuhan */}
         <motion.div variants={item} className="w-full">
           <motion.button
             type="button"
             onClick={openInvitation}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
-            className="group mx-auto flex h-[1.8rem] w-full max-w-[9.6rem] items-center justify-center gap-1.5 rounded-full border border-[#740404]/40 bg-[#740404] px-3.5 text-[0.43rem] uppercase tracking-[0.28em] text-white backdrop-blur-sm transition-colors hover:border-[#740404] hover:bg-[#740404]/90 hover:text-white sm:text-[0.47rem]"
+            className="group mx-auto flex h-[1.8rem] w-full max-w-[9.6rem] items-center justify-center gap-1.5 rounded-full border border-[#c26c62]/40 bg-[#c26c62] px-3.5 text-[0.43rem] uppercase tracking-[0.28em] text-white backdrop-blur-sm transition-colors hover:border-[#c26c62] hover:bg-[#c26c62]/90 hover:text-white sm:text-[0.47rem]"
           >
             <Mail className="size-2.5 transition-transform group-hover:-rotate-6" />
             <span>Buka Undangan</span>

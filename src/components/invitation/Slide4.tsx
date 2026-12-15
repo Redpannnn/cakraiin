@@ -15,7 +15,7 @@ const EVENT_IMAGE_FALLBACK =
 
 // Target akad: Senin, 30 November 2026, 09:00 WIB (UTC+7).
 // 09:00 WIB = 02:00 UTC -> 2026-11-30T02:00:00Z.
-const AKAD_TARGET = new Date("2026-11-30T02:00:00Z").getTime();
+const AKAD_TARGET = new Date("2026-12-26T09:00:00Z").getTime();
 
 const container = {
   hidden: {},

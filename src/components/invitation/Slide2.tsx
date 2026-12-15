@@ -13,10 +13,6 @@ const PHOTOS = [
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/12.jpg",
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/2.jpg",
 ];
-const PHOTO_FALLBACKS = [
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/12.jpg",
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/2.jpg",
-];
 
 const ROTATE_INTERVAL_MS = 3000;
 
@@ -48,8 +44,6 @@ export default function Slide2() {
 
   // index of the currently-shown photo
   const [idx, setIdx] = useState(0);
-  const [bgSrc, setBgSrc] = useState(BG_IMAGE);
-  const [brokenPhotos, setBrokenPhotos] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -58,18 +52,11 @@ export default function Slide2() {
     return () => clearInterval(t);
   }, []);
 
-  const currentPhotoSrc = brokenPhotos[idx] ? PHOTO_FALLBACKS[idx] : PHOTOS[idx];
-
   return (
     <main className="relative flex min-h-[100dvh] w-full flex-col items-center overflow-hidden bg-stone-100">
       {/* Background image */}
       <motion.img
-        src={bgSrc}
-        onError={() => {
-          if (bgSrc !== BG_IMAGE_FALLBACK) {
-            setBgSrc(BG_IMAGE_FALLBACK);
-          }
-        }}
+        src={BG_IMAGE}
         alt="Latar undangan pernikahan"
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -115,10 +102,7 @@ export default function Slide2() {
             <AnimatePresence mode="sync">
               <motion.img
                 key={idx}
-                src={currentPhotoSrc}
-                onError={() => {
-                  setBrokenPhotos((prev) => ({ ...prev, [idx]: true }));
-                }}
+                src={PHOTOS[idx]}
                 alt={`Foto mempelai ${idx + 1}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -166,6 +150,7 @@ export default function Slide2() {
               {AYAH_SOURCE}
             </p>
           </div>
+
         </motion.div>
       </motion.div>
 

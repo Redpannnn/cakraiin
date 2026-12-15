@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
-  "https://the.invisimple.id/wp-content/uploads/2026/03/BG-ALL-PAGE-TEMA-2-.jpg";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
 
 // Couple photo for the closing capsule.
 const COUPLE_PHOTO =

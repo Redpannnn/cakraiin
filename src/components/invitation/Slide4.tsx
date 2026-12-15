@@ -143,14 +143,14 @@ export default function Slide4() {
           <OverlayMapButton
             href={MAPS_URL_1}
             label="Lihat Lokasi"
-            className="absolute left-1/2 top-[35%] z-10 -translate-x-1/2"
+            className="absolute left-1/2 top-[40%] z-10 -translate-x-1/2"
           />
 
           {/* Tombol Maps 2 — geser top-[...%] sesuai posisi alamat acara kedua */}
           <OverlayMapButton
             href={MAPS_URL_2}
             label="Lihat Lokasi"
-            className="absolute left-1/2 top-[79%] z-10 -translate-x-1/2"
+            className="absolute left-1/2 top-[87%] z-10 -translate-x-1/2"
           />
         </motion.div>
 

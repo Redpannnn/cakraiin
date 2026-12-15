@@ -7,28 +7,20 @@ import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
+const BG_IMAGE_FALLBACK =
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/BG.jpg";
 
-// Foto galeri Our Moment — preview besar di atas + thumbnail 1 baris di bawah.
-// Klik thumbnail → tampil di preview besar. Tombol panah prev/next di preview
-// besar buat mundur/lanjut (wrap-around, dari foto terakhir lanjut ke pertama).
-// Catatan: DSC_0232 di-list 2x, diambil 1x aja biar nggak dobel di galeri.
-const RAW_PHOTOS = [
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0284.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0282.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0280.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0281.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0260.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0265.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0226.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0232.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0231.JPG",
-];
-
-// Versi ringan via transformasi ImageKit (?tr=) biar loading cepat —
-// gambar & framing-nya sama persis, cuma di-resize. Hapus "?tr=..." kalau
-// mau pakai file asli full-size.
-const previewSrc = (src: string) => `${src}?tr=w-900,q-80`;
-const thumbSrc = (src: string) => `${src}?tr=w-160,q-70`;
+// Foto galeri Our Moment — 1.jpg s.d. 15.jpg dari folder CAKRA-IIN.
+const PHOTOS = Array.from(
+  { length: 15 },
+  (_, idx) =>
+    `https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/${idx + 1}.jpg`
+);
+const PHOTO_FALLBACKS = Array.from(
+  { length: 15 },
+  (_, idx) =>
+    `https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/${idx + 1}.jpg`
+);
 
 const container = {
   hidden: {},
@@ -48,12 +40,17 @@ export default function Slide5() {
 
   // index foto yang lagi tampil di preview besar
   const [active, setActive] = useState(0);
+  const [bgSrc, setBgSrc] = useState(BG_IMAGE);
+  const [brokenPhotos, setBrokenPhotos] = useState<Record<number, boolean>>({});
   const stripRef = useRef<HTMLDivElement | null>(null);
   const thumbsRef = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const total = RAW_PHOTOS.length;
+  const total = PHOTOS.length;
   const goPrev = () => setActive((v) => (v - 1 + total) % total);
   const goNext = () => setActive((v) => (v + 1) % total);
+
+  const getPhotoSrc = (i: number) =>
+    brokenPhotos[i] ? PHOTO_FALLBACKS[i] : PHOTOS[i];
 
   // Thumbnail aktif digeser ke tengah strip (scroll HORIZONTAL doang).
   // PENTING: jangan pakai scrollIntoView di sini — scrollIntoView ikut
@@ -81,7 +78,12 @@ export default function Slide5() {
     <main className="relative flex min-h-[100dvh] w-full flex-col items-center overflow-hidden bg-stone-100">
       {/* Background image — fixed (parallax) */}
       <motion.img
-        src={BG_IMAGE}
+        src={bgSrc}
+        onError={() => {
+          if (bgSrc !== BG_IMAGE_FALLBACK) {
+            setBgSrc(BG_IMAGE_FALLBACK);
+          }
+        }}
         alt="Latar our moment"
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -90,11 +92,11 @@ export default function Slide5() {
         style={{ position: "fixed", inset: 0, zIndex: 0 }}
         loading="eager"
       />
-      {/* Bg solid overlay #7c0000 (80% opacity, no blur) — di slide 5 aja.
+      {/* Bg solid overlay #ca917c (80% opacity, no blur) — di slide 5 aja.
           position: absolute supaya scoped ke slide 5, nggak bocor ke slide lain. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-[#7c0000]/80"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[#ca917c]/80"
       />
       {/* Back button */}
       <button
@@ -136,7 +138,10 @@ export default function Slide5() {
             <AnimatePresence mode="sync">
               <motion.img
                 key={active}
-                src={previewSrc(RAW_PHOTOS[active])}
+                src={getPhotoSrc(active)}
+                onError={() => {
+                  setBrokenPhotos((prev) => ({ ...prev, [active]: true }));
+                }}
                 alt={`Foto galeri pernikahan ${active + 1}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -175,9 +180,9 @@ export default function Slide5() {
             ref={stripRef}
             className="flex w-full gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {RAW_PHOTOS.map((src, i) => (
+            {PHOTOS.map((_, i) => (
               <button
-                key={src}
+                key={i}
                 ref={(el) => {
                   thumbsRef.current[i] = el;
                 }}
@@ -192,7 +197,10 @@ export default function Slide5() {
                 }`}
               >
                 <img
-                  src={thumbSrc(src)}
+                  src={getPhotoSrc(i)}
+                  onError={() => {
+                    setBrokenPhotos((prev) => ({ ...prev, [i]: true }));
+                  }}
                   alt={`Thumbnail foto ${i + 1}`}
                   className="h-full w-full object-cover"
                   loading="lazy"

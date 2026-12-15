@@ -6,12 +6,18 @@ import { ArrowLeft } from "lucide-react";
 import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
-  "https://the.invisimple.id/wp-content/uploads/2026/03/BG-ALL-PAGE-TEMA-2-.jpg";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
+const BG_IMAGE_FALLBACK =
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/BG.jpg";
 
 // Couple photos that rotate every 3 seconds (loop back-and-forth).
 const PHOTOS = [
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0265.JPG",
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0260.JPG",
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/12.jpg",
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/2.jpg",
+];
+const PHOTO_FALLBACKS = [
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/12.jpg",
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/2.jpg",
 ];
 
 const ROTATE_INTERVAL_MS = 3000;
@@ -44,6 +50,8 @@ export default function Slide2() {
 
   // index of the currently-shown photo
   const [idx, setIdx] = useState(0);
+  const [bgSrc, setBgSrc] = useState(BG_IMAGE);
+  const [brokenPhotos, setBrokenPhotos] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -52,11 +60,18 @@ export default function Slide2() {
     return () => clearInterval(t);
   }, []);
 
+  const currentPhotoSrc = brokenPhotos[idx] ? PHOTO_FALLBACKS[idx] : PHOTOS[idx];
+
   return (
     <main className="relative flex min-h-[100dvh] w-full flex-col items-center overflow-hidden bg-stone-100">
       {/* Background image */}
       <motion.img
-        src={BG_IMAGE}
+        src={bgSrc}
+        onError={() => {
+          if (bgSrc !== BG_IMAGE_FALLBACK) {
+            setBgSrc(BG_IMAGE_FALLBACK);
+          }
+        }}
         alt="Latar undangan pernikahan"
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -102,7 +117,10 @@ export default function Slide2() {
             <AnimatePresence mode="sync">
               <motion.img
                 key={idx}
-                src={PHOTOS[idx]}
+                src={currentPhotoSrc}
+                onError={() => {
+                  setBrokenPhotos((prev) => ({ ...prev, [idx]: true }));
+                }}
                 alt={`Foto mempelai ${idx + 1}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -150,7 +168,6 @@ export default function Slide2() {
               {AYAH_SOURCE}
             </p>
           </div>
-
         </motion.div>
       </motion.div>
 

@@ -77,7 +77,7 @@ function OverlayMapButton({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-[#544c39]/35 bg-[#f4f4ec]/95 px-4 text-[0.56rem] font-medium uppercase tracking-[0.2em] text-[#3a3424] shadow-md transition-colors hover:bg-white sm:h-9 sm:text-[0.62rem] ${className}`}
+      className={`group inline-flex h-6 items-center justify-center gap-1.5 rounded-full border border-[#544c39]/35 bg-[#f4f4ec]/95 px-2 text-[0.46rem] font-medium uppercase tracking-[0.2em] text-[#3a3424] shadow-md transition-colors hover:bg-white sm:h-9 sm:text-[0.62rem] ${className}`}
     >
       <MapPin className="size-3 transition-transform group-hover:-translate-y-0.5" />
       <span>{label}</span>
@@ -143,14 +143,14 @@ export default function Slide4() {
           <OverlayMapButton
             href={MAPS_URL_1}
             label="Lihat Lokasi"
-            className="absolute left-1/2 top-[41%] z-10 -translate-x-1/2"
+            className="absolute left-1/2 top-[35%] z-10 -translate-x-1/2"
           />
 
           {/* Tombol Maps 2 — geser top-[...%] sesuai posisi alamat acara kedua */}
           <OverlayMapButton
             href={MAPS_URL_2}
             label="Lihat Lokasi"
-            className="absolute left-1/2 top-[84%] z-10 -translate-x-1/2"
+            className="absolute left-1/2 top-[79%] z-10 -translate-x-1/2"
           />
         </motion.div>
 

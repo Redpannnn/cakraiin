@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
 
 const BG_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
@@ -17,9 +16,6 @@ const EVENT_IMAGE_FALLBACK =
 // Target akad: Senin, 30 November 2026, 09:00 WIB (UTC+7).
 // 09:00 WIB = 02:00 UTC -> 2026-11-30T02:00:00Z.
 const AKAD_TARGET = new Date("2026-11-30T02:00:00Z").getTime();
-
-// Ganti link maps di bawah ini sesuai kebutuhan nanti
-const MAP_URL = "#";
 
 const container = {
   hidden: {},
@@ -98,9 +94,9 @@ export default function Slide4() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 flex w-full max-w-[32rem] flex-col items-center justify-center px-3 py-20"
+        className="relative z-10 flex w-full max-w-[34rem] flex-col items-center justify-center px-2 py-16"
       >
-        {/* Detail acara (EVENT.png) — diperbesar ~25% */}
+        {/* Detail acara (EVENT.png) — diperbesar lagi ke 135% */}
         <motion.img
           variants={item}
           src={eventSrc}
@@ -110,33 +106,20 @@ export default function Slide4() {
             }
           }}
           alt="Detail acara pernikahan"
-          className="h-auto w-[125%] max-w-none object-contain"
+          className="h-auto w-[135%] max-w-none object-contain"
           loading="eager"
         />
 
-        {/* Tombol Lihat Lokasi */}
-        <motion.div variants={item} className="mt-6 flex justify-center">
-          <a
-            href={MAP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/60 bg-white/80 px-5 text-[0.62rem] font-medium uppercase tracking-[0.24em] text-[#3a3424] backdrop-blur-sm transition-colors hover:border-white hover:bg-white sm:text-[0.68rem]"
-          >
-            <MapPin className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
-            Lihat Lokasi
-          </a>
-        </motion.div>
-
-        {/* Countdown */}
+        {/* Countdown — naik ke posisi bekas tombol Lihat Lokasi */}
         <motion.div
           variants={item}
-          className="mt-14 flex w-full flex-col items-center"
+          className="mt-6 flex w-full flex-col items-center"
         >
           <p className="font-latin text-[0.72rem] font-medium uppercase tracking-[0.32em] text-white sm:text-[0.78rem]">
             Menuju hari bahagia
           </p>
 
-          <div className="mt-6 flex items-start gap-3 sm:gap-4">
+          <div className="mt-4 flex items-start gap-3 sm:gap-4">
             <CountdownUnit value={days} label="Hari" />
             <span className="font-latin mt-5 text-[1.4rem] text-white sm:text-[1.7rem]">
               :

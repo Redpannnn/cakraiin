@@ -8,7 +8,7 @@ const BG_IMAGE =
 
 // Couple photo for the closing capsule.
 const COUPLE_PHOTO =
-  "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0231.JPG";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/6.jpg";
 
 const CLOSING_DOA =
   "Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila Bapak/Ibu/Saudara/i, berkenan hadir dan memberikan do’a restu kepada kami.";
@@ -121,7 +121,7 @@ export default function Slide8() {
           variants={item}
           className="font-wedding mt-2 text-[2rem] leading-none text-[#5b0101] sm:text-[2.4rem]"
         >
-          Meilany &amp; Fadhil
+          Iin &amp; Cakra
         </motion.p>
       </motion.div>
     </main>

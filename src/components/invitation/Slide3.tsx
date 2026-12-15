@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
+const BG_IMAGE_FALLBACK =
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/BG.jpg";
 
-// Couple photos — reuse the same capsule photos from slide 2.
+// Couple photos — ganti ke URL baru bila ingin diubah
 const BRIDE_PHOTO =
   "https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0146.JPG";
 const GROOM_PHOTO =
@@ -37,6 +40,7 @@ const item = {
 
 export default function Slide3() {
   const goTo = useInvitation((s) => s.goTo);
+  const [bgSrc, setBgSrc] = useState(BG_IMAGE);
 
   return (
     <main className="relative flex min-h-[100dvh] w-full flex-col items-center overflow-hidden bg-stone-100">
@@ -46,7 +50,12 @@ export default function Slide3() {
           parent can still scroll on iOS; the explicit fixed + inset-0 + the
           body being the scroll container keeps the bg truly stationary. */}
       <motion.img
-        src={BG_IMAGE}
+        src={bgSrc}
+        onError={() => {
+          if (bgSrc !== BG_IMAGE_FALLBACK) {
+            setBgSrc(BG_IMAGE_FALLBACK);
+          }
+        }}
         alt="Latar slide mempelai"
         initial={{ scale: 1.08, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -80,7 +89,7 @@ export default function Slide3() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 flex w-[calc(100%-2rem)] max-w-[26rem] flex-col items-center rounded-b-full rounded-t-full border-2 border-[#f2cc6d] bg-[#640202]/80 px-6 pb-16 pt-16 shadow-[0_28px_60px_-20px_rgba(60,45,25,0.45)] my-10 mx-4"
+        className="relative z-10 my-10 mx-4 flex w-[calc(100%-2rem)] max-w-[26rem] flex-col items-center rounded-b-full rounded-t-full border-2 border-[#f2cc6d] bg-[#640202]/80 px-6 pb-16 pt-16 shadow-[0_28px_60px_-20px_rgba(60,45,25,0.45)]"
       >
         {/* Doa pembuka */}
         <motion.div

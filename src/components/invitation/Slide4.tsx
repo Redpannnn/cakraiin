@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 
@@ -13,6 +13,10 @@ const EVENT_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/EVENT.png";
 const EVENT_IMAGE_FALLBACK =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/EVENT.png";
+
+// Target akad: Senin, 30 November 2026, 09:00 WIB (UTC+7).
+// 09:00 WIB = 02:00 UTC → 2026-11-30T02:00:00Z.
+const AKAD_TARGET = new Date("2026-11-30T02:00:00Z").getTime();
 
 // Ganti link maps di bawah ini sesuai kebutuhan nanti
 const MAP_URL = "#";
@@ -30,18 +34,13 @@ const item = {
   },
 };
 
-export default function Slide4() {
-  const [bgSrc, setBgSrc] = useState(BG_IMAGE);
-  const [eventSrc, setEventSrc] = useState(EVENT_IMAGE);
-
-  return (
-    <main className="relative flex min-h-[100dvh] w-full flex-col items-center overflow-hidden bg-stone-100">
-      {/* Background image — fixed (parallax) like slide 3 */}
-      <motion.img
-        src={bgSrc}
-        onError={() => {
-          if (bgSrc !== BG_IMAGE_FALLBACK) {
-            setBgSrc(BG_IMAGE_FALLBACK);
-          }
-        }}
-        alt="Latar slide acara"
+/** Live countdown to AKAD_TARGET. Returns days/hours/minutes/seconds left. */
+function useCountdown(target: number) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const diff = Math.max(0, target - now);
+  const days = Math.floor(diff / 86_400_000);
+  const hours = Math.floor((diff % 86_400_000)

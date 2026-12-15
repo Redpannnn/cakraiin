@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
-  "https://the.invisimple.id/wp-content/uploads/2026/03/BG-ALL-PAGE-TEMA-2-.jpg";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
 
 // Couple photos — reuse the same capsule photos from slide 2.
 const BRIDE_PHOTO =

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
-  "https://the.invisimple.id/wp-content/uploads/2026/03/BG-ALL-PAGE-TEMA-2-.jpg";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
 
 // Foto galeri Our Moment — preview besar di atas + thumbnail 1 baris di bawah.
 // Klik thumbnail → tampil di preview besar. Tombol panah prev/next di preview

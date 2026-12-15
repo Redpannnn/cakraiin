@@ -17,9 +17,9 @@ const EVENT_IMAGE_FALLBACK =
 const MAPS_URL_1 = "https://maps.app.goo.gl/1YMitx1Gx25VCZKN6?g_st=ic";
 const MAPS_URL_2 = "https://maps.app.goo.gl/1YMitx1Gx25VCZKN6?g_st=ic";
 
-// Target acara: Sabtu, 26 Desember 2026, 09:00 WIB (02:00 UTC).
-// Catatan: pakai `T02:00:00Z` jika maksudnya 09:00 WIB (WIB = UTC+7).
-const EVENT_TARGET = new Date("2026-12-26T02:00:00Z").getTime();
+// Target acara: Sabtu, 26 Desember 2026, 11.00 WIB (04:00 UTC).
+// Sesuaikan jam UTC jika perlu (WIB = UTC + 7 jam).
+const EVENT_TARGET = new Date("2026-12-26T04:00:00Z").getTime();
 
 const container = {
   hidden: {},
@@ -63,21 +63,23 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
   );
 }
 
-function MapButton({
+function OverlayMapButton({
   href,
   label,
+  className = "",
 }: {
   href: string;
   label: string;
+  className?: string;
 }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/60 bg-white/80 px-5 text-[0.62rem] font-medium uppercase tracking-[0.24em] text-[#3a3424] backdrop-blur-sm transition-colors hover:border-white hover:bg-white sm:text-[0.68rem]"
+      className={`group inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-[#544c39]/35 bg-[#f4f4ec]/95 px-4 text-[0.56rem] font-medium uppercase tracking-[0.2em] text-[#3a3424] shadow-md transition-colors hover:bg-white sm:h-9 sm:text-[0.62rem] ${className}`}
     >
-      <MapPin className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
+      <MapPin className="size-3 transition-transform group-hover:-translate-y-0.5" />
       <span>{label}</span>
     </a>
   );
@@ -120,27 +122,36 @@ export default function Slide4() {
         animate="show"
         className="relative z-10 flex w-full max-w-[34rem] flex-col items-center justify-center px-2 py-16"
       >
-        {/* Detail acara (EVENTP2.png) */}
-        <motion.img
-          variants={item}
-          src={eventSrc}
-          onError={() => {
-            if (eventSrc !== EVENT_IMAGE_FALLBACK) {
-              setEventSrc(EVENT_IMAGE_FALLBACK);
-            }
-          }}
-          alt="Detail acara pernikahan"
-          className="h-auto w-[135%] max-w-none object-contain"
-          loading="eager"
-        />
-
-        {/* 2 Tombol Maps */}
+        {/* Wrapper gambar + tombol maps yang menempel di bawah alamat tiap acara */}
         <motion.div
           variants={item}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3 px-4"
+          className="relative flex w-[135%] max-w-none justify-center"
         >
-          <MapButton href={MAPS_URL_1} label="Lihat Lokasi 1" />
-          <MapButton href={MAPS_URL_2} label="Lihat Lokasi 2" />
+          <img
+            src={eventSrc}
+            onError={() => {
+              if (eventSrc !== EVENT_IMAGE_FALLBACK) {
+                setEventSrc(EVENT_IMAGE_FALLBACK);
+              }
+            }}
+            alt="Detail acara pernikahan"
+            className="h-auto w-full object-contain"
+            loading="eager"
+          />
+
+          {/* Tombol Maps 1 — geser top-[...%] sesuai posisi alamat acara pertama */}
+          <OverlayMapButton
+            href={MAPS_URL_1}
+            label="Lihat Lokasi"
+            className="absolute left-1/2 top-[41%] z-10 -translate-x-1/2"
+          />
+
+          {/* Tombol Maps 2 — geser top-[...%] sesuai posisi alamat acara kedua */}
+          <OverlayMapButton
+            href={MAPS_URL_2}
+            label="Lihat Lokasi"
+            className="absolute left-1/2 top-[84%] z-10 -translate-x-1/2"
+          />
         </motion.div>
 
         {/* Countdown */}

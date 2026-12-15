@@ -39,28 +39,28 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Meilany & Fadhil — The Wedding",
-  description: "Undangan pernikahan digital Meilany & Fadhil. Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri resepsi pernikahan kami.",
-  keywords: ["undangan digital", "wedding invitation", "Meilany", "Fadhil", "pernikahan"],
-  authors: [{ name: "Meilany & Fadhil" }],
+  title: "Iin & Cakra — The Wedding",
+  description: "Undangan pernikahan digital Iin & Cakra. Dengan memohon rahmat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri resepsi pernikahan kami.",
+  keywords: ["undangan digital", "wedding invitation", "Iin", "Cakra", "pernikahan"],
+  authors: [{ name: "Iin & Cakra" }],
   openGraph: {
-    title: "Meilany & Fadhil — The Wedding",
-    description: "Minggu, 06 Desember 2026 — Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu kepada kami.",
+    title: "Iin & Cakra — The Wedding",
+    description: "Sabtu, 26 Desember 2026 — Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan do'a restu kepada kami.",
     type: "website",
     images: [
       {
-        url: "https://imglinkv-3.vercel.app/api/images/cmtve6ge9aswqzkci/file",
+        url: "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/1.jpg",
         width: 1200,
         height: 1200,
-        alt: "Meilany & Fadhil — The Wedding",
+        alt: "Iin & Cakra — The Wedding",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meilany & Fadhil — The Wedding",
-    description: "Minggu, 06 Desember 2026 — Undangan pernikahan Meilany & Fadhil",
-    images: ["https://ik.imagekit.io/au8q7zdvt/FADHIL%20-%20MEILANY/DSC_0295.JPG?tr=w-1200,h-630,cm-fill,fo-center,q-80"],
+    title: "Iin & Cakra — The Wedding",
+    description: "Sabtu, 26 Desember 2026 — Undangan pernikahan Iin & Cakra",
+    images: ["https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/1.jpg?tr=w-1200,h-630,cm-fill,fo-center,q-80"],
   },
 };
 

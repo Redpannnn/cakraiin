@@ -82,7 +82,7 @@ export default function Slide1Cover() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-24"
+        className="relative z-10 flex h-full w-full flex-col items-center justify-end px-6 pb-46"
       >
         {/* Nama tamu saja */}
         <motion.p

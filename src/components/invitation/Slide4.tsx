@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { MapPin } from "lucide-react";
 
 const BG_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
@@ -9,13 +10,16 @@ const BG_IMAGE_FALLBACK =
   "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/BG.jpg";
 
 const EVENT_IMAGE =
-  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/EVENT.png";
+  "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/EVENTP2.png";
 const EVENT_IMAGE_FALLBACK =
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/EVENT.png";
+  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/EVENTP2.png";
 
-// Target akad: Senin, 30 November 2026, 09:00 WIB (UTC+7).
-// 09:00 WIB = 02:00 UTC -> 2026-11-30T02:00:00Z.
-const AKAD_TARGET = new Date("2026-12-26T09:00:00Z").getTime();
+const MAPS_URL_1 = "https://maps.app.goo.gl/1YMitx1Gx25VCZKN6?g_st=ic";
+const MAPS_URL_2 = "https://maps.app.goo.gl/1YMitx1Gx25VCZKN6?g_st=ic";
+
+// Target acara: Sabtu, 26 Desember 2026, 09:00 WIB (02:00 UTC).
+// Catatan: pakai `T02:00:00Z` jika maksudnya 09:00 WIB (WIB = UTC+7).
+const EVENT_TARGET = new Date("2026-12-26T02:00:00Z").getTime();
 
 const container = {
   hidden: {},
@@ -30,7 +34,7 @@ const item = {
   },
 };
 
-/** Live countdown to AKAD_TARGET. Returns days/hours/minutes/seconds left. */
+/** Live countdown to EVENT_TARGET. Returns days/hours/minutes/seconds left. */
 function useCountdown(target: number) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -59,8 +63,28 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
   );
 }
 
+function MapButton({
+  href,
+  label,
+}: {
+  href: string;
+  label: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-white/60 bg-white/80 px-5 text-[0.62rem] font-medium uppercase tracking-[0.24em] text-[#3a3424] backdrop-blur-sm transition-colors hover:border-white hover:bg-white sm:text-[0.68rem]"
+    >
+      <MapPin className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
+      <span>{label}</span>
+    </a>
+  );
+}
+
 export default function Slide4() {
-  const { days, hours, minutes, seconds } = useCountdown(AKAD_TARGET);
+  const { days, hours, minutes, seconds } = useCountdown(EVENT_TARGET);
   const [bgSrc, setBgSrc] = useState(BG_IMAGE);
   const [eventSrc, setEventSrc] = useState(EVENT_IMAGE);
 
@@ -96,7 +120,7 @@ export default function Slide4() {
         animate="show"
         className="relative z-10 flex w-full max-w-[34rem] flex-col items-center justify-center px-2 py-16"
       >
-        {/* Detail acara (EVENT.png) — diperbesar lagi ke 135% */}
+        {/* Detail acara (EVENTP2.png) */}
         <motion.img
           variants={item}
           src={eventSrc}
@@ -110,10 +134,19 @@ export default function Slide4() {
           loading="eager"
         />
 
-        {/* Countdown — naik ke posisi bekas tombol Lihat Lokasi */}
+        {/* 2 Tombol Maps */}
         <motion.div
           variants={item}
-          className="mt-6 flex w-full flex-col items-center"
+          className="mt-6 flex flex-wrap items-center justify-center gap-3 px-4"
+        >
+          <MapButton href={MAPS_URL_1} label="Lihat Lokasi 1" />
+          <MapButton href={MAPS_URL_2} label="Lihat Lokasi 2" />
+        </motion.div>
+
+        {/* Countdown */}
+        <motion.div
+          variants={item}
+          className="mt-8 flex w-full flex-col items-center"
         >
           <p className="font-latin text-[0.72rem] font-medium uppercase tracking-[0.32em] text-white sm:text-[0.78rem]">
             Menuju hari bahagia

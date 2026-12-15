@@ -34,7 +34,7 @@ type Guest = {
 function buildWaMessage(name: string, link: string): string {
   return `Assalamualikum Wr. Wb
 
-Dengan memohon Rahmat Dan Ridho Allah SWT, Dan tanpa mengurangi rasa hormat kami. melalui media sosial ini, kami *Meilany Nugraheni & Fadhil Rizqi Nur Syahid* mengundang Bapak/Ibu/Sdr/i ${name} untuk berkenan hadir di acara pernikahan kami.
+Dengan memohon Rahmat Dan Ridho Allah SWT, Dan tanpa mengurangi rasa hormat kami. melalui media sosial ini, kami *Iin Safitriani & Kresna Bayu Cakra Wardani* mengundang Bapak/Ibu/Sdr/i ${name} untuk berkenan hadir di acara pernikahan kami.
 
 Detail Acara:
 ${link}
@@ -403,7 +403,7 @@ export default function GuestManager() {
             Kelola Tamu Undangan
           </h1>
           <p className="font-script mt-2 text-[0.85rem] text-[#3a3424] sm:text-[0.95rem]">
-            Meilany &amp; Fadhil — The Wedding
+            Iin &amp; Cakra — The Wedding
           </p>
           <a
             href={origin + "/"}

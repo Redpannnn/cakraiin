@@ -7,8 +7,6 @@ import { useInvitation } from "@/lib/invitation-store";
 
 const BG_IMAGE =
   "https://cdn.jsdelivr.net/gh/Redpannnn/aset-memoraa@main/CAKRA-IIN/BG.jpg";
-const BG_IMAGE_FALLBACK =
-  "https://raw.githubusercontent.com/Redpannnn/aset-memoraa/main/CAKRA-IIN/BG.jpg";
 
 // Couple photos that rotate every 3 seconds (loop back-and-forth).
 const PHOTOS = [

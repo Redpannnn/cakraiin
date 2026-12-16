@@ -21,7 +21,7 @@ type BankAccount = {
 };
 
 const ACCOUNTS: BankAccount[] = [
-  { bank: "BCA", number: "7935539307", holder: "Iin Safitriani", accent: "text-[#0a4d8c]", badge: "bg-[#0a4d8c]" },
+  { bank: "BCA", number: "7935539307", holder: "Iin Saftriani", accent: "text-[#0a4d8c]", badge: "bg-[#0a4d8c]" },
 ];
 
 const container = {
